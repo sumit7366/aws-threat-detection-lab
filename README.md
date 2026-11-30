@@ -84,6 +84,7 @@ aws-threat-detection-lab/
 ## 🧪 Lab Walkthrough
 
 For operational guidance after a finding is triggered, see the [incident response runbook](docs/incident-response.md).
+For a component-level overview, see [the lab architecture](docs/architecture.md).
 
 ### 1. Clone and Deploy the Lab
 
