@@ -22,6 +22,11 @@ resource "aws_config_configuration_recorder_status" "main" {
 
 resource "aws_s3_bucket" "config_logs" {
   bucket = "config-logs-${random_id.bucket_suffix.hex}"
+
+  tags = {
+    Environment = "lab"
+    Project     = "aws-threat-detection-lab"
+  }
 }
 
 resource "aws_s3_bucket_policy" "config_logs_policy" {
