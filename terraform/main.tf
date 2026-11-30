@@ -5,7 +5,9 @@ provider "aws" {
 resource "aws_vpc" "main" {
   cidr_block = "10.0.0.0/16"
   tags = {
-    Name = "threat-detection-vpc"
+    Name        = "threat-detection-vpc"
+    Environment = "lab"
+    Project     = "aws-threat-detection-lab"
   }
 }
 
@@ -15,7 +17,9 @@ resource "aws_subnet" "public" {
   map_public_ip_on_launch = true
   availability_zone       = "${var.aws_region}a"
   tags = {
-    Name = "public-subnet"
+    Name        = "public-subnet"
+    Environment = "lab"
+    Project     = "aws-threat-detection-lab"
   }
 }
 
@@ -23,6 +27,11 @@ resource "aws_security_group" "allow_ssh" {
   name        = "allow_ssh"
   description = "Allow SSH inbound traffic"
   vpc_id      = aws_vpc.main.id
+
+  tags = {
+    Environment = "lab"
+    Project     = "aws-threat-detection-lab"
+  }
 
   ingress {
     from_port   = 22
@@ -47,7 +56,9 @@ resource "aws_instance" "threat_target" {
   key_name      = var.ssh_key_name
 
   tags = {
-    Name = "threat-target"
+    Name        = "threat-target"
+    Environment = "lab"
+    Project     = "aws-threat-detection-lab"
   }
 }
 
