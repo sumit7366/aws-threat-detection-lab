@@ -15,7 +15,7 @@ sudo yum install -y nmap
 
 From the attacker instance:
 ```bash
-nmap -sS <TARGET_INSTANCE_PRIVATE_IP>
+nmap -Pn -sS -p 22,80,443 <TARGET_INSTANCE_PRIVATE_IP>
 ```
 
 ## 3. Observe GuardDuty

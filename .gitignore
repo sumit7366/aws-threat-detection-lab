@@ -5,3 +5,10 @@
 
 # Lambda deployment packages
 lambda/*.zip
+
+# Terraform plans
+*.tfplan
+
+# Local environment and credentials
+.env
+.aws/
