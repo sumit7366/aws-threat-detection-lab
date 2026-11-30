@@ -19,3 +19,6 @@ destroy:
 
 test:
 	python3 -m pytest -q tests
+
+help:
+	@echo "Available targets: init validate fmt plan destroy test"
