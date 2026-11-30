@@ -12,3 +12,8 @@ lambda/*.zip
 # Local environment and credentials
 .env
 .aws/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
