@@ -3,7 +3,6 @@ import os
 import boto3
 from botocore.exceptions import BotoCoreError, ClientError
 
-ec2 = boto3.client('ec2')
 QUARANTINE_TAG = os.environ.get("QUARANTINE_TAG", "Quarantine")
 
 
@@ -17,6 +16,7 @@ def lambda_handler(event, context):
         return {"status": "ignored", "reason": "missing EC2 instance ID"}
 
     try:
+        ec2 = boto3.client('ec2')
         ec2.create_tags(Resources=[instance_id], Tags=[{'Key': QUARANTINE_TAG, 'Value': 'True'}])
         print(f"Tagged {instance_id} as Quarantine")
 
