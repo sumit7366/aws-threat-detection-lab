@@ -101,6 +101,8 @@ terraform apply
 
 Use `make validate` for Terraform formatting and validation, `make test` for Lambda tests, and `make destroy` for teardown.
 
+Run `make help` to list the available project commands.
+
 Terraform will provision:
 
 * A VPC, EC2 instance, and basic networking
