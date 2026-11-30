@@ -64,4 +64,9 @@ resource "aws_instance" "threat_target" {
 
 resource "aws_guardduty_detector" "main" {
   enable = true
+
+  tags = {
+    Environment = "lab"
+    Project     = "aws-threat-detection-lab"
+  }
 }
