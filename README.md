@@ -97,6 +97,10 @@ terraform init
 terraform apply
 ```
 
+### Useful Make targets
+
+Use `make validate` for Terraform formatting and validation, `make test` for Lambda tests, and `make destroy` for teardown.
+
 Terraform will provision:
 
 * A VPC, EC2 instance, and basic networking
