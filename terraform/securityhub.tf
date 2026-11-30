@@ -1,5 +1,5 @@
 resource "aws_securityhub_account" "main" {
-  # This enables Security Hub for the account
+  enable_default_standards = true
 }
 
 resource "aws_securityhub_standards_subscription" "cis_aws_foundations" {
