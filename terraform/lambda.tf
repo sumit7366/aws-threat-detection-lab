@@ -60,6 +60,17 @@ resource "aws_lambda_function" "isolate_instance" {
   filename      = data.archive_file.lambda_zip.output_path
   source_code_hash = data.archive_file.lambda_zip.output_base64sha256
   timeout       = 30
+
+  environment {
+    variables = {
+      QUARANTINE_TAG = "Quarantine"
+    }
+  }
+
+  tags = {
+    Environment = "lab"
+    Project     = "aws-threat-detection-lab"
+  }
 }
 
 resource "aws_cloudwatch_event_rule" "guardduty_findings" {
@@ -85,4 +96,14 @@ resource "aws_lambda_permission" "allow_eventbridge" {
   function_name = aws_lambda_function.isolate_instance.function_name
   principal     = "events.amazonaws.com"
   source_arn    = aws_cloudwatch_event_rule.guardduty_findings.arn
+}
+
+resource "aws_cloudwatch_log_group" "isolate_instance" {
+  name              = "/aws/lambda/${aws_lambda_function.isolate_instance.function_name}"
+  retention_in_days = 14
+
+  tags = {
+    Environment = "lab"
+    Project     = "aws-threat-detection-lab"
+  }
 }
