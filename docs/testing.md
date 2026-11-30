@@ -14,3 +14,5 @@ terraform -chdir=terraform fmt -check -recursive
 terraform -chdir=terraform init -backend=false
 terraform -chdir=terraform validate
 ```
+
+CI also runs the Lambda unit tests and Terraform validation on pushes and pull requests.
