@@ -6,6 +6,15 @@ This lab simulates real-world cloud security incidents and demonstrates automate
 
 ---
 
+## Prerequisites
+
+- An AWS account with permissions to create and manage the lab resources
+- Terraform 1.5 or newer
+- AWS CLI configured with a named profile or environment credentials
+- An existing EC2 key pair in the selected AWS region
+
+> **Cost notice:** Running this lab may incur AWS charges. Destroy the resources when testing is complete.
+
 ## 🚀 Key Features
 
 - **Infrastructure as Code (IaC)** using Terraform
