@@ -2,6 +2,8 @@
 
 This document outlines how to simulate a port scanning attack from a second EC2 instance in your lab.
 
+> Use this simulation only in an isolated AWS lab account and against resources you own.
+
 ## 1. Launch a Second EC2 (Attacker)
 
 - Launch an EC2 instance in the same VPC
@@ -17,6 +19,8 @@ From the attacker instance:
 ```bash
 nmap -Pn -sS -p 22,80,443 <TARGET_INSTANCE_PRIVATE_IP>
 ```
+
+The scan should target the private IP of the lab EC2 instance. Stop the simulation after the finding is recorded.
 
 ## 3. Observe GuardDuty
 
