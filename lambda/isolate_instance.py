@@ -6,6 +6,7 @@ from botocore.exceptions import BotoCoreError, ClientError
 ec2 = boto3.client('ec2')
 QUARANTINE_TAG = os.environ.get("QUARANTINE_TAG", "Quarantine")
 
+
 def lambda_handler(event, context):
     print("Event:", json.dumps(event))
     
