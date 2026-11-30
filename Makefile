@@ -1,6 +1,6 @@
 TERRAFORM_DIR := terraform
 
-.PHONY: init validate fmt plan destroy
+.PHONY: init validate fmt plan destroy test
 
 init:
 	cd $(TERRAFORM_DIR) && terraform init
@@ -16,3 +16,6 @@ plan:
 
 destroy:
 	cd $(TERRAFORM_DIR) && terraform destroy
+
+test:
+	python3 -m pytest -q tests
